@@ -43,8 +43,19 @@ _Note: To save time, you can google the above functions like `.emplace()` and `.
 - These key-value maps are then loaded into vector map.
 ### You can then load the vector map named `data` to the DatabaseFile object named `databaseFile` showed as below: <br></br>
 `databaseFile << data;` or `databaseFile.load(data)`
-### By then, after this step you can use `databaseFile.write()` or `databaseFile.write("Document.csv")` (if you have not declared an associated file to the DatabaseFile object before) to load your data to the .csv file (Document.csv file in this example)
+### By then, after this step you can use `databaseFile.write()` or `databaseFile.write("Document.csv")` (if you have not declared an associated file to the DatabaseFile object before) to load your data to the .csv file (Document.csv file in this example) <br></br>
+In the Document.csv
+```
+id,name
+0,tony0
+1,tony1
+2,tony2
+```
 
+## To start reading data into the file: `.read()` function usage
+**Note derived from this line in the file:** _`bool read(std::vector<std::map<std::string, std::string>> &data);`_ <br></br><br></br>
+- Include the necessary libraries based on the parameters in the write() function.
+- Note that this is a boolean function, meaning it will return true if the file has been successfully written into the file. <br></br>
 
 
 
