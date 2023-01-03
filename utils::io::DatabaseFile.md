@@ -18,7 +18,7 @@ _Take note that if there are no associated file with this path, it will default 
 **What is delimiter?** Delim is the character (usually a coma (',')) that separates different data in your .csv file, usually in a [key,value] pair (for example: [id,name]). This will be clearer in other parts below, but you can think the key as the head of a table.
 _Take note that there are no space between different data in the .csv file_
 
-## To start writing data into the file: `.write()` function usage
+# To start writing data into the file: `.write()` function usage
 
 **Note derived from this line in the file:** _`bool write(std::vector<std::map<std::string, std::string>> &data);`_ <br></br><br></br>
 - Include the necessary libraries based on the parameters in the write() function.
@@ -52,10 +52,18 @@ id,name
 2,tony2
 ```
 
-## To start reading data into the file: `.read()` function usage
-**Note derived from this line in the file:** _`bool read(std::vector<std::map<std::string, std::string>> &data);`_ <br></br><br></br>
+# To start reading data into the file: `.read()` function usage
+**Note derived from this line in the file:** _`bool read(std::vector<std::map<std::string, std::string>> &data);`_ <br></br>
 - Include the necessary libraries based on the parameters in the write() function.
 - Note that this is a boolean function, meaning it will return true if the file has been successfully written into the file. <br></br>
+- Throw std::fstream::failure if file I/O operation failed (File not found). (return != 0)
+- Throw utils::io::exceptions::corrupted_database if encounters a malformed database entry (such as wrong format). (return != 0)
+Call `databaseFile.read()` or `databaseFile.read("Document.csv")` to unload the data from the Document.csv to `databaseFile`. <br></br>
+Similar to `.write()` function, you need to have a vector map for the `databaseFile` to unload to. Therefore: <br></br>
+`std::vector<std::map<std::string, std::string>> data;` <br></br> 
+### You can then unload `databaseFile` to vector map named `data` showed as below: <br></br>
+`databaseFile >> data;` or `databaseFile.unload(data)`
+
 
 
 
