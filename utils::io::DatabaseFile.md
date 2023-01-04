@@ -56,8 +56,8 @@ id,name
 **Note derived from this line in the file:** _`bool read(std::vector<std::map<std::string, std::string>> &data);`_ <br></br>
 - Include the necessary libraries based on the parameters in the write() function.
 - Note that this is a boolean function, meaning it will return true if the file has been successfully written into the file. <br></br>
-- Throw std::fstream::failure if file I/O operation failed (File not found). (return != 0)
-- Throw utils::io::exceptions::corrupted_database if encounters a malformed database entry (such as wrong format). (return != 0)
+- Throw std::fstream::failure if file I/O operation failed (File not found). (return != 0 false)
+- Throw utils::io::exceptions::corrupted_database if encounters a malformed database entry (such as wrong format). (return != 0 false) <br></br>
 Call `databaseFile.read()` or `databaseFile.read("Document.csv")` to unload the data from the Document.csv to `databaseFile`. <br></br>
 Similar to `.write()` function, you need to have a vector map for the `databaseFile` to unload to. Therefore: <br></br>
 `std::vector<std::map<std::string, std::string>> data;` <br></br> 
