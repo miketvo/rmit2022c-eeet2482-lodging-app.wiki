@@ -1,5 +1,3 @@
-Assigned to [@LaansDole](https://github.com/LaansDole).
-
 # Introduction
 This document is a user manual of DatabaseFile class. 
 **DatabaseFile** is a class to help you load/create your data in the map to a .csv file and vice versa - unload the data in the .csv file to the map. If you have used file stream before <stream> to work with file in C/C++, you will be familiar with some functions in the **DatabaseFile** class. <br></br>
